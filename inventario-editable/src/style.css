@@ -1,0 +1,451 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(237, 241, 247, 0.92)),
+    linear-gradient(180deg, #f7f9fc 0%, #edf2f7 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #111827;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+#app {
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+}
+
+.remito-app {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.toolbar,
+.remito {
+  animation: fade-up 220ms ease-out both;
+}
+
+.remito {
+  animation-delay: 40ms;
+}
+
+.toolbar {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.toolbar .info {
+  margin-right: auto;
+  font-size: 13px;
+  color: #4a5568;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(44, 82, 130, 0.15);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.toolbar button {
+  padding: 10px 18px;
+  font-size: 14px;
+  border: 1px solid #2c5282;
+  background: #2c5282;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.toolbar button:hover {
+  background: #1e3a5f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(30, 58, 95, 0.18);
+}
+
+.toolbar button.secondary {
+  background: rgba(255, 255, 255, 0.92);
+  color: #2c5282;
+}
+
+.toolbar button.secondary:hover {
+  background: #e8eef5;
+}
+
+.remito {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #000;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 10px;
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.empresa {
+  display: flex;
+  gap: 8px;
+}
+
+.logo {
+  width: min(180px, 100%);
+  margin-bottom: 4px;
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.empresa-datos {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.empresa-datos .row,
+.cliente-grid .row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.remito-box {
+  border-left: 1px solid #000;
+  padding-left: 10px;
+  font-size: 12px;
+}
+
+.remito-box .titulo,
+.cliente .titulo,
+.transportista .titulo {
+  font-weight: 700;
+}
+
+.remito-box .titulo {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.remito-box .row {
+  margin-bottom: 4px;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.cliente {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.cliente .titulo {
+  margin-bottom: 6px;
+}
+
+.cliente-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+}
+
+.tabla-wrap {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+table.mercaderia {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+table.mercaderia th {
+  background: #d4e4c4;
+  border: 1px solid #000;
+  padding: 6px;
+  text-align: left;
+  font-weight: 700;
+}
+
+table.mercaderia th:first-child,
+table.mercaderia td:first-child {
+  width: 100px;
+  text-align: center;
+}
+
+table.mercaderia td {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  min-height: 24px;
+  vertical-align: top;
+}
+
+.description-cell {
+  position: relative;
+  padding-right: 34px;
+}
+
+.cell-input {
+  min-height: 1.2em;
+}
+
+.quantity-input {
+  text-align: center;
+}
+
+.description-input {
+  padding-right: 4px;
+}
+
+.del-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #c53030;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+table.mercaderia tr:hover .del-btn {
+  opacity: 1;
+}
+
+.recibi {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 10px;
+  min-height: 120px;
+  font-size: 12px;
+  position: relative;
+}
+
+.firma-line {
+  border-top: 1px solid #000;
+  width: 250px;
+  margin: 70px auto 4px;
+  text-align: center;
+  padding-top: 4px;
+  font-size: 11px;
+}
+
+.transportista {
+  border: 1px solid #000;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.transportista .titulo {
+  margin-bottom: 6px;
+}
+
+.transportista .row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+
+.transportista .row-fecha {
+  display: grid;
+  grid-template-columns: 1fr 80px minmax(0, 1fr) 80px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.observaciones-label {
+  margin-top: 8px;
+}
+
+.observaciones {
+  margin-top: 6px;
+  border: 1px solid #999;
+  min-height: 50px;
+  padding: 6px;
+}
+
+[contenteditable='true'] {
+  outline: none;
+  min-height: 1em;
+  display: inline-block;
+  min-width: 30px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+[contenteditable='true']:hover {
+  background: #fffbe6;
+}
+
+[contenteditable='true']:focus {
+  background: #fff7c4;
+  box-shadow: 0 0 0 1px #f0c000;
+}
+
+.cell-input[contenteditable='true'] {
+  display: block;
+}
+
+@media (max-width: 840px) {
+  #app {
+    padding-inline: 12px;
+  }
+
+  .toolbar {
+    justify-content: stretch;
+  }
+
+  .toolbar .info {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .toolbar button {
+    flex: 1 1 calc(50% - 5px);
+  }
+
+  .remito {
+    padding: 18px 14px;
+  }
+
+  .header,
+  .cliente-grid,
+  .transportista .row-fecha {
+    grid-template-columns: 1fr;
+  }
+
+  .remito-box {
+    border-left: 0;
+    border-top: 1px solid #000;
+    padding-left: 0;
+    padding-top: 10px;
+  }
+
+  .transportista .row {
+    grid-template-columns: 1fr;
+  }
+
+  .transportista .row-fecha > span:first-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar,
+  .remito,
+  .toolbar button,
+  .del-btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media print {
+  :root {
+    background: #fff;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  #app {
+    padding: 0;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .remito {
+    box-shadow: none;
+    border: 1px solid #000;
+    max-width: 100%;
+    margin: 0;
+    padding: 20px;
+    animation: none;
+  }
+
+  [contenteditable='true']:hover,
+  [contenteditable='true']:focus {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .del-btn {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
